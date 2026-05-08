@@ -1,0 +1,9 @@
+databaseChangeLog:
+  - changeSet:
+      id: 002-alter-solicitation-title-length
+      author: renan
+      changes:
+        - modifyDataType:
+            tableName: solicitations
+            columnName: title
+            newDataType: VARCHAR(255)

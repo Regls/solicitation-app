@@ -1,0 +1,22 @@
+databaseChangeLog:
+  - include:
+      file: 001-create-solicitation-table.yml
+      relativeToChangelogFile: true
+  - include:
+      file: 002-alter-solicitation-title-length.yml
+      relativeToChangelogFile: true
+  - include:
+      file: 003-fix-status-typo.yml
+      relativeToChangelogFile: true
+  - include:
+      file: 004-add-assigned-to-solicitations.yml
+      relativeToChangelogFile: true
+  - include:
+      file: 005-create-users-table.yml
+      relativeToChangelogFile: true
+  - include:
+      file: 006-create-messages-table.yml
+      relativeToChangelogFile: true
+  - include:
+      file: 007-create-message-attachments-table.yml
+      relativeToChangelogFile: true

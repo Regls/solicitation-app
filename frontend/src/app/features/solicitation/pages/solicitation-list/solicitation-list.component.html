@@ -1,0 +1,91 @@
+<div class="container">
+
+  <div class="header">
+    <h2>Bem-vindo, {{ username }}!</h2>
+    <div class="header-actions">
+      <a routerLink="/create-solicitation">
+        <button class="btn-create">Nova Solicitação</button>
+      </a>
+      <button class="btn-logout" (click)="logout()">Sair</button>
+    </div>
+  </div>
+  
+  <h3>{{ isAdmin ? 'Todas as Solicitações' : 'Minhas Solicitações' }}</h3>
+
+  <div class="kanban">
+
+    <div class="column">
+      <div class="column-header open">Aberto ({{ open.length }})</div>
+      @for (s of open; track s.id) {
+        <div class="card">
+          <div class="card-header">
+            <span class="title">{{ s.title }}</span>
+          </div>
+          <p class="description">{{ s.description }}</p>
+          <div class="card-footer">
+            <span class="applicant">{{ s.applicant }}</span>
+            <span class="date">{{ s.date }}</span>
+          </div>
+          @if (isAdmin) {
+            <button class="btn-next" (click)="nextStep(s)">Iniciar Análise</button>
+          }
+          @if (isAdv && !s.assigned) {
+            <button class="btn-assign" (click)="assignToMe(s)">Atribuir para mim</button>
+          }
+        </div>
+      }
+      @if (open.length === 0) {
+        <p class="empty">Nenhuma</p>
+      }
+    </div>
+
+    <div class="column">
+      <div class="column-header in_analysis">Em Análise ({{ inAnalysis.length }})</div>
+      @for (s of inAnalysis; track s.id) {
+        <div class="card">
+          <div class="card-header">
+            <span class="title">{{ s.title }}</span>
+          </div>
+          <p class="description">{{ s.description }}</p>
+          <div class="card-footer">
+            <span class="applicant">{{ s.applicant }}</span>
+            <span class="date">{{ s.date }}</span>
+          </div>
+          @if (s.assigned) {
+            <span class="assigned">Atribuído a: {{ s.assigned }}</span>
+          }
+          @if (isAdmin) {
+            <button class="btn-next" (click)="nextStep(s)">Concluir</button>
+          }
+          @if (isParticipant(s)) {
+            <button class="btn-chat" (click)="openChat(s)">Abrir Chat</button>
+          }
+        </div>
+      }
+      @if (inAnalysis.length === 0) {
+        <p class="empty">Nenhuma</p>
+      }
+    </div>
+
+    <div class="column">
+      <div class="column-header done">Concluído ({{ done.length }})</div>
+      @for (s of done; track s.id) {
+        <div class="card">
+          <div class="card-header">
+            <span class="title">{{ s.title }}</span>
+          </div>
+          <p class="description">{{ s.description }}</p>
+          <div class="card-footer">
+            <span class="applicant">{{ s.applicant }}</span>
+            <span class="date">{{ s.date }}</span>
+          </div>
+        </div>
+      }
+      @if (done.length === 0) {
+        <p class="empty">Nenhuma</p>
+      }
+    </div>
+
+  </div>
+
+</div>

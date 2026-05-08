@@ -1,0 +1,18 @@
+@if (open) {
+  <div class="overlay" (click)="close.emit()"></div>
+  <div class="sidebar">
+    <div class="sidebar-header">
+      <div class="welcome-block">
+        <span class="welcome">{{ welcomeMessage }}</span>
+        @if (oabLine) {
+          <span class="oab">{{ oabLine }}</span>
+        }
+      </div>
+      <button class="btn-close" (click)="close.emit()">✕</button>
+    </div>
+    <nav class="sidebar-nav">
+      <button (click)="navigate('/solicitations')">📋 My Solicitations</button>
+      <button class="btn-exit" (click)="logout()">🚪 Exit</button>
+    </nav>
+  </div>
+}

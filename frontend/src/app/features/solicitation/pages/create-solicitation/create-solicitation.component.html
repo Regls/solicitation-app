@@ -1,0 +1,30 @@
+<div class="container">
+
+  <div class="header">
+    <h2>Nova Solicitação</h2>
+    <a routerLink="/solicitations">
+      <button class="btn-back">Voltar</button>
+    </a>
+  </div>
+
+  <form #createForm="ngForm" (ngSubmit)="onSubmit(createForm)">
+
+    <div>
+      <label>Título</label>
+      <input type="text" [(ngModel)]="form.title" name="title" required />
+    </div>
+
+    <div>
+      <label>Descrição</label>
+      <textarea [(ngModel)]="form.description" name="description" rows="4" required></textarea>
+    </div>
+
+    @if (errorMessage) {
+      <p class="error">{{ errorMessage }}</p>
+    }
+
+    <button type="submit" [disabled]="loading">{{ loading ? 'Enviando...' : 'Criar Solicitação' }}</button>
+
+  </form>
+
+</div>

@@ -1,0 +1,12 @@
+databaseChangeLog:
+  - changeSet:
+      id: 003-fix-status-typo
+      author: renan
+      changes:
+        - update:
+            tableName: solicitations
+            columns:
+              - column:
+                  name: status
+                  value: IN_ANALYSIS
+            where: status='IN_ANYALSIS'

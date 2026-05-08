@@ -1,0 +1,27 @@
+<div class="container">
+
+  @if (success === null) {
+    <p class="loading">Verificando seu email...</p>
+  }
+
+  @if (success === true) {
+    <div class="card">
+      <h2>✅ Email verificado!</h2>
+      <p>Sua conta foi ativada com sucesso. Agora você pode fazer login.</p>
+      <a routerLink="/login">
+        <button class="btn-login">Ir para o Login</button>
+      </a>
+    </div>
+  }
+
+  @if (success === false) {
+    <div class="card">
+      <h2>❌ Link inválido ou expirado</h2>
+      <p>O link de verificação expirou ou já foi utilizado.</p>
+      <a routerLink="/login">
+        <button class="btn-login">Voltar para o Login</button>
+      </a>
+    </div>
+  }
+
+</div>

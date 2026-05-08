@@ -1,0 +1,61 @@
+<div class="chat-container">
+
+  <div class="chat-header">
+    <button class="btn-back" (click)="goBack()">← Voltar</button>
+    <h3>Chat — Solicitação #{{ solicitationId }}</h3>
+  </div>
+
+  <div class="messages">
+    @for (msg of messages; track msg.id) {
+      <div class="message" [class.mine]="isMine(msg)" [class.theirs]="!isMine(msg)">
+        <span class="sender">{{ msg.senderUsername }}</span>
+        @if (msg.content) {
+          <p class="content">{{ msg.content }}</p>
+        }
+        @for (att of msg.attachments; track att.id) {
+          <div class="attachment">
+            @if (isImage(att.fileType)) {
+              <img [src]="getBlobUrl(att.fileKey)" [alt]="att.fileName" class="attachment-image" (click)="openLightbox(getBlobUrl(att.fileKey))" />
+            } @else {
+              <a [href]="getBlobUrl(att.fileKey)" class="attachment-link" [download]="att.fileName">
+                📎 {{ att.fileName }}
+              </a>
+            }
+          </div>
+        }
+        <span class="time">{{ msg.sentAt }}</span>
+      </div>
+    }
+    @if (messages.length === 0) {
+      <p class="empty">Nenhuma mensagem ainda. Inicie a conversa!</p>
+    }
+    <div #messagesEnd></div>
+  </div>
+
+  @if (lightboxUrl) {
+    <div class="lightbox-overlay" (click)="closeLightbox()">
+      <button class="lightbox-close" (click)="closeLightbox()">✕</button>
+      <img [src]="lightboxUrl" class="lightbox-img" (click)="$event.stopPropagation()" />
+    </div>
+  }
+
+  @if (selectedFile) {
+    <div class="file-preview">
+      <span>📎 {{ selectedFile.name }}</span>
+      <button class="btn-remove-file" (click)="removeFile()">✕</button>
+    </div>
+  }
+
+  <div class="input-area">
+    <input #fileInput type="file" hidden (change)="onFileSelected($event)" accept=".png,.jpg,.jpeg,.pdf,.zip,.rar,.doc,.docx,.xls,.xlsx" />
+    <button class="btn-attach" (click)="fileInput.click()" title="Anexar arquivo">+</button>
+    <textarea
+      [(ngModel)]="newMessage"
+      placeholder="Digite sua mensagem..."
+      rows="1"
+      (keydown.enter)="onEnter($event)"
+    ></textarea>
+    <button (click)="send()" [disabled]="!newMessage.trim() && !selectedFile">Enviar</button>
+  </div>
+
+</div>
