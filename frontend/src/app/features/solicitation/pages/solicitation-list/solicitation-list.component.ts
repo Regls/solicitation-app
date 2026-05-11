@@ -51,7 +51,7 @@ export class SolicitationListComponent implements OnInit {
 
   isParticipant(s: SolicitationResponse): boolean {
     const isApplicant = s.applicant === this.email;
-    const isAssigned = s.assigned !== null && s.assigned.split(' : ')[0] === this.username;
+    const isAssigned = s.assignedName !== null && s.assignedName === this.username;
     return isApplicant || isAssigned;
   }
 

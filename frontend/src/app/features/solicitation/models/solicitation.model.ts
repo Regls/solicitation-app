@@ -8,7 +8,8 @@ export interface SolicitationResponse {
   title: string;
   description: string;
   applicant: string;
-  assigned: string | null;
+  assignedName: string | null;
+  assignedOab: string | null;
   date: string;
   status: string;
 }

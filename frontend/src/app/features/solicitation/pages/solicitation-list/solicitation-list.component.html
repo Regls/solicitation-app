@@ -29,7 +29,7 @@
           @if (isAdmin) {
             <button class="btn-next" (click)="nextStep(s)">Iniciar Análise</button>
           }
-          @if (isAdv && !s.assigned) {
+          @if (isAdv && !s.assignedName) {
             <button class="btn-assign" (click)="assignToMe(s)">Atribuir para mim</button>
           }
         </div>
@@ -50,10 +50,13 @@
           <div class="card-footer">
             <span class="applicant">{{ s.applicant }}</span>
             <span class="date">{{ s.date }}</span>
-          </div>
-          @if (s.assigned) {
-            <span class="assigned">Atribuído a: {{ s.assigned }}</span>
+          @if (s.assignedName) {
+            <span class="assigned">Atribuído a: {{ s.assignedName }}</span>
+            @if (s.assignedOab) {
+              <span class="assigned-oab">OAB: {{ s.assignedOab }}</span>
+            }
           }
+          </div>
           @if (isAdmin) {
             <button class="btn-next" (click)="nextStep(s)">Concluir</button>
           }

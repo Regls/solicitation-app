@@ -26,10 +26,8 @@ export class LayoutComponent implements OnInit {
     this.solicitationService.findAll().subscribe({
       next: solicitations => {
         const username = this.auth.getUsername();
-        const assigned = solicitations
-          .map(s => s.assigned)
-          .find(a => a != null && a.startsWith(username + ' : '));
-        if (assigned) this.oabNumber = assigned.split(' : ')[1];
+        const match = solicitations.find(s => s.assignedName === username && s.assignedOab != null);
+        if (match) this.oabNumber = match.assignedOab;
       }
     });
   }

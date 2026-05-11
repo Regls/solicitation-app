@@ -9,17 +9,27 @@ public record SolicitationResponse (
     String title,
     String description,
     String applicant,
-    String assigned,
+    String assignedName,
+    String assignedOab,
     String date,
     String status
 ) {
     public static SolicitationResponse fromDomain(Solicitation solicitation) {
+        String raw = solicitation.getAssigned();
+        String assignedName = null;
+        String assignedOab = null;
+        if (raw != null) {
+            String[] parts = raw.split(" : ", 2);
+            assignedName = parts[0];
+            assignedOab = parts.length > 1 ? parts[1] : null;
+        }
         return new SolicitationResponse(
             solicitation.getId(),
             solicitation.getTitle(),
             solicitation.getDescription(),
             solicitation.getApplicant(),
-            solicitation.getAssigned(),
+            assignedName,
+            assignedOab,
             formatDateTime(solicitation.getDate()),
             solicitation.getStatus().name());
     }
